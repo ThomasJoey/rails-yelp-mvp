@@ -1,0 +1,84 @@
+<div class="container py-5">
+  <!-- Header -->
+  <div class="d-flex align-items-center justify-content-between mb-4">
+    <div>
+      <h1 class="mb-1"><%= @restaurant.name %></h1>
+      <div class="d-flex gap-2 align-items-center">
+        <% if @restaurant.category.present? %>
+          <span class="badge text-bg-dark text-uppercase"><%= @restaurant.category %></span>
+        <% end %>
+        <% avg = @restaurant.reviews.average(:rating)&.round(1) %>
+        <% if avg %>
+          <span class="badge text-bg-warning">
+            <%= "★" * avg.floor %><%= "☆" * (5 - avg.floor) %> <span class="ms-1"><%= avg %>/5</span>
+          </span>
+          <small class="text-muted">(<%= @restaurant.reviews.count %> avis)</small>
+        <% else %>
+          <small class="text-muted">Aucun avis pour le moment</small>
+        <% end %>
+      </div>
+    </div>
+    <div class="d-flex gap-2">
+      <%= link_to "Modifier", edit_restaurant_path(@restaurant), class: "btn btn-warning" %>
+      <%= link_to "Retour à la liste", restaurants_path, class: "btn btn-outline-secondary" %>
+    </div>
+  </div>
+  <div class="row g-4">
+    <!-- Infos resto -->
+    <div class="col-12 col-lg-5">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h5 class="card-title mb-3">Informations</h5>
+          <div class="d-flex flex-column gap-2">
+            <div>
+              <div class="text-muted small">Adresse</div>
+              <div><%= @restaurant.address %></div>
+            </div>
+            <% if @restaurant.phone_number.present? %>
+              <div>
+                <div class="text-muted small">Téléphone</div>
+                <div><%= @restaurant.phone_number %></div>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Avis -->
+    <div class="col-12 col-lg-7">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="card-title mb-0">Avis</h5>
+            <%= link_to "Ajouter un avis", new_restaurant_review_path(@restaurant), class: "btn btn-primary" %>
+          </div>
+          <% if @restaurant.reviews.any? %>
+            <ul class="list-group list-group-flush">
+              <% @restaurant.reviews.order(created_at: :desc).each do |review| %>
+                <li class="list-group-item">
+                  <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                      <div class="mb-1">
+                        <% stars = (review.rating || 0).to_i.clamp(0,5) %>
+                        <span class="text-warning"><%= "★" * stars %></span><span class="text-muted"><%= "☆" * (5 - stars) %></span>
+                        <span class="ms-2 text-muted"><%= review.rating %>/5</span>
+                      </div>
+                      <div><%= review.content %></div>
+                    </div>
+                    <small class="text-muted ms-3"><%= l(review.created_at, format: :short) %></small>
+                  </div>
+                </li>
+              <% end %>
+            </ul>
+          <% else %>
+            <div class="text-center py-5">
+              <div class="display-6 mb-2">:femme_haussant_les_épaules:</div>
+              <p class="text-muted mb-3">Aucun avis n’a encore été publié.</p>
+              <%= link_to "Soyez le premier à laisser un avis", new_restaurant_review_path(@restaurant), class: "btn btn-primary" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

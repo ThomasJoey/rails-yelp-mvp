@@ -1,0 +1,59 @@
+<div class="container py-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="display-6 mb-0">Restaurants</h1>
+    <%= link_to "Add a new restaurant", new_restaurant_path, class: "btn btn-primary" %>
+  </div>
+
+  <div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover table-striped align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th class="ps-4">Name</th>
+              <th>Address</th>
+              <th>Category</th>
+              <th class="text-end pe-4">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @restaurants.each do |restaurant| %>
+              <% badge = case restaurant.category.to_s.downcase
+                  when "french"   then "text-bg-primary"
+                  when "italian"  then "text-bg-danger"
+                  when "japanese" then "text-bg-warning"
+                  when "chinese"  then "text-bg-success"
+                  when "belgian"  then "text-bg-info"
+                  else "text-bg-secondary"
+                end %>
+
+              <tr>
+                <td class="ps-4">
+                  <%= link_to restaurant.name, restaurant_path(restaurant), class: "fw-semibold text-decoration-none" %>
+                </td>
+                <td>
+                  <%= link_to restaurant.address, restaurant_path(restaurant), class: "text-decoration-none text-muted" %>
+                </td>
+                <td>
+                  <%= link_to restaurant_path(restaurant), class: "text-decoration-none" do %>
+                    <span class="badge rounded-pill <%= badge %> text-capitalize">
+                      <%= restaurant.category %>
+                    </span>
+                  <% end %>
+                </td>
+                <td class="text-end pe-4">
+                  <%= link_to "Edit", edit_restaurant_path(restaurant), class: "btn btn-sm btn-outline-secondary me-2" %>
+                  <%= link_to "Delete",
+                        restaurant_path(restaurant),
+                        data: { turbo_method: :delete, turbo_confirm: "Supprimer « #{restaurant.name} » ?" },
+                        class: "btn btn-sm btn-outline-danger" %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,29 @@
+<div class="container mt-5">
+  <h1 class="mb-4">Reviews</h1>
+  <%= link_to "Add a new review", new_review_path, class: "btn btn-primary mb-3" %>
+  <table class="table table-hover align-middle">
+    <thead class="table-light">
+      <tr>
+        <th>Content</th>
+        <th>Rating</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @reviews.each do |review| %>
+        <tr>
+          <td>
+            <%= link_to review.content, review_path(review), class: "text-decoration-none" %>
+          </td>
+          <td>
+            <%= link_to review.rating, review_path(review), class: "text-decoration-none" %>
+          </td>
+          <td>
+            <%= link_to "", edit_review_path(review), class: "fa-solid fa-pen-to-square btn btn-sm btn-warning" %>
+            <%= link_to "", review_path(review), class:"fa-solid fa-trash-can btn btn-danger",
+                  data: {turbo_method: :delete, turbo_confirm: "Are you sure?"}%>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
